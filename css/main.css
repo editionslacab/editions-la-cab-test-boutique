@@ -1,0 +1,407 @@
+@font-face {
+    font-family: 'Mono';
+    src: url('../font/Mono.woff2') format('woff2'),
+         url('../font/Mono.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'robotoregular';
+    src: url('../font/robotoregular.woff2') format('woff2'),
+         url('../font/robotoregular.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'robotobold';
+    src: url('../font/robotobold.woff2') format('woff2'),
+         url('../font/robotobold.woff') format('woff');
+}
+
+/* ===== BASE ===== */
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    cursor: crosshair;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 7svh;
+    padding: 0 1rem;
+    background: white;
+    font-family: 'robotobold';
+    font-size: 0.5rem;
+    border-bottom: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.header a {
+    color: black;
+    text-decoration: none;
+}
+
+.header a:hover {
+    color: blue;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 7svh;
+    padding: 0 1rem;
+    background: white;
+    font-family: 'robotobold';
+    font-size: 0.5rem;
+    border-top: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.footer a {
+    color: black;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: blue;
+    font-style: italic;
+}
+
+/* ===== GRID INDEX ===== */
+.gridindex {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 7svh;
+    margin-bottom: 7svh;
+    padding: 0 2rem;
+    box-sizing: border-box;
+}
+
+.columnindex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.columnindex img,
+.soldout-container img {
+    width: 100%;            /* largeur du conteneur */
+    max-height: 35svh;
+    object-fit: cover;      /* recadrage centré si besoin */
+    display: block;
+}
+
+.columnindex a {
+    font-family: robotoregular;
+    font-size: 0.9rem;
+    color: black;
+    text-decoration: none;
+    text-align: center;
+}
+
+.columnindex p {
+    font-family: robotobold;
+    font-size: 1rem;
+    margin-top: -0.25rem;
+    text-align: center;
+}
+
+.columnindex p .author {
+    font-family: robotoregular;
+}
+
+.columnindex a:hover {
+    color: blue;
+}
+
+/* ===== GRID TEXT ===== */
+.gridtext {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    width: 100%;
+}
+
+.columntext {
+    padding-top: 1rem;
+}
+.columntext a:hover {
+    color: blue;
+    font-style: italic;
+}
+
+/* ===== IMAGE WRAPPER ===== */
+.image-wrapper {
+    position: relative;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    margin-top: 2rem;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+}
+
+.credit {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: Mono;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-wrapper:hover .credit {
+    opacity: 1;
+}
+
+/* conteneur SOLD OUT */
+/* conteneur image */
+.soldout-container {
+    position: relative;
+    width: 100%;
+}
+
+/* image normale */
+.soldout-container img {
+    width: 100%;
+    display: block;
+}
+
+/* overlay SOLD OUT */
+.soldout-container .overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: robotobold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: black;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 0.75rem 1.5rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none; /* important */
+}
+
+/* apparition au hover du lien */
+.columnindex.soldout a:hover .overlay {
+    opacity: 1;
+}
+
+/* ===== BODY INDEX ===== */
+.bodyindex {
+    padding: 3rem 0;
+}
+
+.bodyindex h1 {
+    font-family: robotobold;
+    font-size: 1rem;
+    padding-left: 2rem;
+}
+
+.bodyindex p {
+    font-family: robotoregular;
+    font-size: 0.85rem;
+    padding: 0 2rem;
+}
+
+.bodyindex a {
+    color: black;
+    text-decoration: none;
+}
+
+.bodyindex a:hover {
+    color: blue;
+    font-style: italic;
+}
+
+/* ===== BODY BOOK ===== */
+.bodybook {
+    padding: calc(7svh + 2rem) 0 calc(7svh + 2rem);
+}
+
+.bodybook h1 {
+    font-family: robotobold;
+    font-size: 1.5rem;
+    padding-left: 1rem;
+}
+
+.bodybook h2 {
+    font-family: robotoregular;
+    font-size: 1rem;
+    margin-top: -0.5rem;
+    padding-left: 2rem;
+}
+.bodybook a:hover{
+    color: blue;
+}
+
+.bodybook a{
+    text-decoration: none;
+    color: black;
+}
+
+.bodybook p {
+    font-family: Mono;
+    font-size: 0.85rem;
+    padding: 0 1rem;
+}
+
+/* ===== INSIDE GRID ===== */
+.inside {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    padding: 1rem;
+}
+
+.inside img {
+    width: 100%;
+    height: auto;
+}
+
+.inside img.large-gap {
+    margin-bottom: 4rem;
+}
+
+/* ===== ABOUT GRID ===== */
+.gridabout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0rem;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.carousel img {
+    width: 60%;
+    display: none;
+    margin: 0 auto;
+}
+
+.carousel {
+    cursor: pointer; /* fallback */
+}
+
+.carousel.cursor-left {
+    cursor: w-resize; /* ou pointer / custom */
+}
+
+.carousel.cursor-right {
+    cursor: e-resize;
+}
+
+/* ===== NEWSLETTER ===== */
+.newsletter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid black;
+    padding: 3rem 4rem;
+}
+
+.newsletterbutton {
+    background: black;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    margin: 0 auto;
+    display: block;
+}
+
+.newsletterbutton:hover {
+    background: blue;
+}
+
+.snipcart-checkout:hover svg {
+    stroke: blue; /* L'icône devient noire au survol */
+}
+
+.snipcart-checkout:hover .snipcart-items-count {
+    color: blue; /* Le chiffre devient noir au survol */
+}
+
+.snipcart-button {
+    border: 1px solid blue;
+    color: blue;
+    background-color: white;
+    -webkit-appearance: none;
+    display: block;
+    font-family: Mono; 
+    font-size: 1rem; 
+    margin-left: 1rem;
+}
+
+.snipcart-button:hover{
+    color: white;
+    background-color: blue;
+    cursor: pointer;
+}
+
+
+/* ===== MOBILE ===== */
+@media (pointer: coarse),(max-width: 768px) {
+
+    .gridindex,
+    .gridabout,
+    .inside,
+    .gridtext {
+        grid-template-columns: 1fr;
+    }
+    
+    .image-wrapper {
+        padding-top: 4svh;
+    }
+
+    .inside img.large-gap {
+    margin-bottom: 1rem;
+}
+    .gridabout {
+        padding-bottom: 5rem;
+    }
+
+    .columnindex img {
+        width: 100%;
+    }
+
+    .carousel img {
+        width: 90%;
+    }
+
+    .newsletter {
+        width: 80%;
+        padding: 2rem;
+    }
+}
